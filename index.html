@@ -19,6 +19,50 @@
 
 * { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
 
+  <!-- WhatsApp और Call Buttons -->
+<div class="contact-links">
+  <!-- तुम्हारे दोनों बटन यहाँ -->
+</div>
+
+<!-- इसका CSS ठीक नीचे -->
+<style>
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 25px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.whatsapp-btn {
+  background: #25D366;
+  color: white !important;
+  border: 1px solid #25D366;
+}
+
+.call-btn {
+  background: #FBD214;
+  color: #111 !important;
+  border: 1px solid #FBD214;
+}
+
+.contact-links a:hover {
+  transform: translateY(-4px);
+  opacity: 0.85;
+}
+</style>
+
 body {
   font-family:'Poppins',sans-serif;
   background:var(--black);
@@ -81,6 +125,9 @@ nav a:hover { color:var(--yellow); }
   font-size:14px;
   transition:.3s;
   margin:5px 8px 5px 0;
+
+
+  
 }
 .btn:hover { background:var(--yellow); color:#000; }
 .btn-fill { background:var(--yellow); color:#000; font-weight:600; }
@@ -365,9 +412,12 @@ footer span { color:var(--yellow); }
     and creative collaborations.
   </p>
   <div class="contact-links">
-    <a class="btn btn-fill" href="mailto:yourmail@gmail.com">Email Me</a>
-    <a class="btn" href="https://instagram.com/" target="_blank">Instagram</a>
-    <a class="btn" href="https://linkedin.com/" target="_blank">LinkedIn</a>
+    <a class="btn btn-fill" href="mailto:dizisathya@gmail.com">Email Me</a>
+    <a class="btn" href="https://instagram.com/dizisathyaofficial/" target="_blank">Instagram</a>
+    <a class="btn" href="https://facebook.com/dizisathyaofficial" target="_blank">Facebook</a>
+    <a href="https://wa.me/+917860318244" target="_blank" rel="noopener">WhatsApp: +91-7860318244</a> 
+    <a class="call-btn" href="tel:+917860318244">Call Now</a>
+    
   </div>
 </div>
 </section>
