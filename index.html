@@ -143,18 +143,70 @@ section { padding:100px 0; }
 .bar span { display:block; height:100%; background:var(--yellow); border-radius:10px; }
 
 .portfolio { background:#080808; }
-.work-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
 .work-card {
-  min-height:220px;
-  background:linear-gradient(135deg,#292929,#111);
-  border:1px solid #333;
-  border-radius:10px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:20px;
-  transition:.3s;
+  min-height: 320px;
+  background: #171717;
+  border: 1px solid #333;
+  border-radius: 15px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  transition: .3s ease;
+}
+
+.work-card:hover {
+  transform: translateY(-6px);
+  border-color: #FBD214;
+  box-shadow: 0 0 20px rgba(251,210,20,.18);
+}
+
+.work-card .insta-icon {
+  align-self: flex-end;
+  color: #FBD214;
+  width: 25px;
+  height: 25px;
+}
+
+.work-card .work-logo {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  margin: 25px auto 15px;
+}
+
+.work-card h3 {
+  color: #fff;
+  font-size: 19px;
+  margin: 8px 0;
+}
+
+.work-card p {
+  color: #aaa;
+  font-size: 14px;
+}
+
+.work-card .view-profile {
+  color: #FBD214;
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+  margin-top: 20px;
+}
+
+@media (max-width: 700px) {
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
 }
 .work-card:hover { border-color:var(--yellow); transform:translateY(-5px); }
 .work-card h3 { font-size:19px; }
@@ -325,9 +377,11 @@ footer span { color:var(--yellow); }
 </div>
 </section>
   
+
 <!-- PORTFOLIO -->
 <section class="portfolio" id="portfolio">
   <div class="container">
+
     <div class="section-title">
       <h2>My <span>Portfolio</span></h2>
       <p>Explore my creative video editing projects</p>
@@ -335,24 +389,63 @@ footer span { color:var(--yellow); }
 
     <div class="work-grid">
 
+      <!-- FILMIVISTA -->
       <div class="work-card">
-        <a href="https://www.instagram.com/filmivista/" target="_blank" rel="noopener noreferrer">
+        <span class="insta-icon">◎</span>
+
+        <div>
+          <img class="work-logo"
+               src="filmivista-logo.webp"
+               alt="Filmivista Logo">
+
           <h3>Filmivista</h3>
-          <p>View Instagram Work ↗</p>
+          <p>Creative Reels & Video Editing</p>
+        </div>
+
+        <a class="view-profile"
+           href="https://www.instagram.com/filmivista/"
+           target="_blank" rel="noopener noreferrer">
+          VIEW PROFILE ↗
         </a>
       </div>
 
+      <!-- KRAYVONIX -->
       <div class="work-card">
-        <a href="https://www.instagram.com/krayvonix/" target="_blank" rel="noopener noreferrer">
+        <span class="insta-icon">◎</span>
+
+        <div>
+          <img class="work-logo"
+               src="krayvonix-logo.webp"
+               alt="Krayvonix Logo">
+
           <h3>Krayvonix</h3>
-          <p>View Instagram Work ↗</p>
+          <p>Creative Video Content</p>
+        </div>
+
+        <a class="view-profile"
+           href="https://www.instagram.com/krayvonix/"
+           target="_blank" rel="noopener noreferrer">
+          VIEW PROFILE ↗
         </a>
       </div>
 
+      <!-- ORNAXVERA -->
       <div class="work-card">
-        <a href="https://www.instagram.com/ornaxvera/" target="_blank" rel="noopener noreferrer">
+        <span class="insta-icon">◎</span>
+
+        <div>
+          <img class="work-logo"
+               src="ornaxvera-logo.webp"
+               alt="Ornaxvera Logo">
+
           <h3>Ornaxvera</h3>
-          <p>View Instagram Work ↗</p>
+          <p>Social Media Creative Work</p>
+        </div>
+
+        <a class="view-profile"
+           href="https://www.instagram.com/ornaxvera/"
+           target="_blank" rel="noopener noreferrer">
+          VIEW PROFILE ↗
         </a>
       </div>
 
