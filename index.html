@@ -508,56 +508,70 @@ footer span { color:var(--yellow); }
 document.addEventListener("DOMContentLoaded", function () {
   const grid = document.querySelector(".work-grid");
 
-  if (!grid) return;
+  if (!grid || window.innerWidth > 700) return;
 
-  const cards = grid.querySelectorAll(".work-card");
+  const cards = Array.from(grid.querySelectorAll(".work-card"));
 
   if (cards.length < 2) return;
 
+  // First card clone
+  const firstClone = cards[0].cloneNode(true);
+  grid.appendChild(firstClone);
+
+  const allCards = [...cards, firstClone];
   let currentIndex = 0;
-  let autoSlide;
 
-  function startAutoSlide() {
-    clearInterval(autoSlide);
+  function getPosition(card) {
+    return grid.scrollLeft +
+      card.getBoundingClientRect().left -
+      grid.getBoundingClientRect().left -
+      (grid.clientWidth - card.clientWidth) / 2;
+  }
 
-    if (window.innerWidth <= 700) {
-      autoSlide = setInterval(function () {
-        currentIndex = (currentIndex + 1) % cards.length;
+  function moveTo(index, smooth = true) {
+    grid.scrollTo({
+      left: getPosition(allCards[index]),
+      behavior: smooth ? "smooth" : "instant"
+    });
+  }
 
-        const card = cards[currentIndex];
+  function autoSlide() {
+    currentIndex++;
 
-        grid.scrollTo({
-          left: card.offsetLeft - grid.offsetLeft - (grid.clientWidth - card.clientWidth) / 2,
-          behavior: "smooth"
-        });
-      }, 3000);
+    moveTo(currentIndex);
+
+    if (currentIndex === cards.length) {
+      setTimeout(function () {
+        currentIndex = 0;
+        moveTo(0, false);
+      }, 650);
     }
   }
 
+  setInterval(autoSlide, 3000);
+
   grid.addEventListener("scroll", function () {
-    let closestIndex = 0;
-    let closestDistance = Infinity;
+    if (currentIndex >= cards.length) return;
+
+    let closest = 0;
+    let distance = Infinity;
 
     cards.forEach(function (card, index) {
-      const distance = Math.abs(
+      const d = Math.abs(
         card.getBoundingClientRect().left +
         card.offsetWidth / 2 -
         (grid.getBoundingClientRect().left + grid.clientWidth / 2)
       );
 
-      if (distance < closestDistance) {
-        closestDistance = distance;
-        closestIndex = index;
+      if (d < distance) {
+        distance = d;
+        closest = index;
       }
     });
 
-    currentIndex = closestIndex;
+    currentIndex = closest;
   });
-
-  startAutoSlide();
-  window.addEventListener("resize", startAutoSlide);
 });
-</script>  
-
+</script>
 </body>
 </html>
