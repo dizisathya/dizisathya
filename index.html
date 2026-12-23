@@ -84,6 +84,10 @@
       background: linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.8)),
         url('https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=900&q=80') center/cover;
     }
+    .service-clone {
+      flex: 0 0 85%;
+      scroll-snap-align: start;
+    }
     .service-number { color:var(--yellow); font-size:12px; font-weight:700; margin-bottom:10px; }
     .service-card h3 { font-size:19px; margin-bottom:8px; }
     .service-card p { color:#ccc; font-size:12px; line-height:1.7; }
@@ -161,6 +165,7 @@
       .about-photo img { height:290px; }
       .footer-inner { justify-content:center; text-align:center; }
     }
+    
   </style>
 </head>
 <body>
@@ -299,6 +304,7 @@ const serviceGrid = document.querySelector('.service-grid');
 const serviceCards = document.querySelectorAll('.service-card');
 const firstClone = serviceCards[0].cloneNode(true);
 serviceGrid.appendChild(firstClone);
+firstClone.classList.add('service-clone');
 
 if (window.innerWidth <= 768 && serviceGrid && serviceCards.length) {
     const dots = document.createElement('div');
