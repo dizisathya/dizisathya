@@ -297,6 +297,8 @@
   <script>
 const serviceGrid = document.querySelector('.service-grid');
 const serviceCards = document.querySelectorAll('.service-card');
+const firstClone = serviceCards[0].cloneNode(true);
+serviceGrid.appendChild(firstClone);
 
 if (window.innerWidth <= 768 && serviceGrid && serviceCards.length) {
     const dots = document.createElement('div');
