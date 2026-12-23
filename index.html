@@ -1,839 +1,270 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sathya | Creative Portfolio</title>
-<meta name="description" content="Sathya's professional portfolio - Video Editing and Digital Marketing.">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --yellow: #FBD214;
-  --black: #080808;
-  --dark: #111111;
-  --white: #ffffff;
-  --grey: #b8b8b8;
-}
-
-
-
-body {
-  font-family:'Poppins',sans-serif;
-  background:var(--black);
-  color:white;
-  overflow-x:hidden;
-}
-
-a { text-decoration:none; color:inherit; }
-.container { width:88%; max-width:1150px; margin:auto; }
-
-header {
-  position:absolute;
-  top:0; left:0; width:100%;
-  z-index:10;
-  padding:25px 0;
-}
-.nav {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-.logo { font-size:27px; font-weight:800; }
-.logo span { color:var(--yellow); }
-nav { display:flex; gap:27px; }
-nav a { font-size:13px; color:#ddd; transition:.3s; }
-nav a:hover { color:var(--yellow); }
-
-.hero {
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  position:relative;
-  background:
-    linear-gradient(90deg,rgba(0,0,0,.96),rgba(0,0,0,.65)),
-    radial-gradient(circle at 75% 45%,#444 0%,#171717 35%,#080808 75%);
-  overflow:hidden;
-}
-.hero:after {
-  content:"";
-  position:absolute;
-  width:450px;height:450px;
-  border:1px solid rgba(251,210,20,.16);
-  border-radius:50%;
-  right:-100px;top:22%;
-  box-shadow:0 0 0 60px rgba(251,210,20,.025),
-             0 0 0 120px rgba(251,210,20,.02);
-}
-.hero-content { position:relative; z-index:2; max-width:700px; padding-top:70px; }
-.hero h3 { font-size:23px; font-weight:500; margin-bottom:10px; }
-.hero h1 { font-size:clamp(48px,8vw,85px); line-height:1.12; font-weight:800; }
-.hero h1 span { color:var(--yellow); }
-.hero p { color:#ccc; font-size:15px; line-height:1.9; max-width:550px; margin:22px 0 30px; }
-
-.btn {
-  display:inline-block;
-  padding:13px 29px;
-  border:2px solid var(--yellow);
-  border-radius:40px;
-  color:var(--yellow);
-  font-size:14px;
-  transition:.3s;
-  margin:5px 8px 5px 0;
-
-
-  
-}
-.btn:hover { background:var(--yellow); color:#000; }
-.btn-fill { background:var(--yellow); color:#000; font-weight:600; }
-
-.social { margin-top:35px; display:flex; gap:22px; }
-.social a { color:#fff; font-size:13px; }
-.social a:hover { color:var(--yellow); }
-
-section { padding:100px 0; }
-.section-title { text-align:center; margin-bottom:55px; }
-.section-title h2 { font-size:42px; font-weight:700; text-transform:uppercase; }
-.section-title h2 span { color:var(--yellow); }
-.section-title p { color:var(--grey); margin-top:10px; font-size:14px; }
-
-.about { background:#101010; }
-.about-grid { display:grid; grid-template-columns: .9fr 1.1fr; gap:65px; align-items:center; }
-.about-photo {
-  min-height:400px;
-  border-radius:12px;
-  background:linear-gradient(145deg,#272727,#111);
-  border:1px solid #333;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:#888;
-  text-align:center;
-  padding:20px;
-  overflow:hidden;
-}
-.about-photo img { width:100%; height:100%; object-fit:cover; }
-.about-text h3 { font-size:34px; margin-bottom:20px; }
-.about-text h3 span { color:var(--yellow); }
-.about-text p { color:#bbb; font-size:14px; line-height:2; margin-bottom:20px; }
-
-.info { display:grid; grid-template-columns:1fr 1fr; gap:15px; margin:25px 0; }
-.info div { font-size:13px; color:#ccc; }
-.info strong { color:var(--yellow); }
-
-.services { background:#080808; }
-.service-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
-.service-card {
-  padding:35px 25px;
-  background:#151515;
-  border:1px solid #292929;
-  border-radius:12px;
-  transition:.3s;
-}
-.service-card:hover { transform:translateY(-8px); border-color:var(--yellow); }
-.service-card .number { color:var(--yellow); font-size:30px; font-weight:800; }
-.service-card h3 { margin:18px 0 12px; font-size:20px; }
-.service-card p { color:#aaa; font-size:13px; line-height:1.9; }
-
-.skills { background:#101010; }
-.skill-grid { display:grid; grid-template-columns:1fr 1fr; gap:25px 45px; }
-.skill-head { display:flex; justify-content:space-between; font-size:14px; margin-bottom:10px; }
-.bar { height:7px; background:#292929; border-radius:10px; overflow:hidden; }
-.bar span { display:block; height:100%; background:var(--yellow); border-radius:10px; }
-
-.portfolio { background:#080808; }
-
-.work-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.work-card {
-  min-height: 320px;
-  background: #171717;
-  border: 1px solid #333;
-  border-radius: 15px;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  text-align: center;
-  transition: .3s ease;
-}
-
-.work-card:hover {
-  transform: translateY(-6px);
-  border-color: #FBD214;
-  box-shadow: 0 0 20px rgba(251,210,20,.18);
-}
-
-.work-card .insta-icon {
-  align-self: flex-end;
-  color: #FBD214;
-  width: 25px;
-  height: 25px;
-}
-
-
-.work-card .work-logo {
-  width: 110px;
-  height: 110px;
-  object-fit: cover;
-  border-radius: 50%;
-  margin: 25px auto 15px;
-  border: 2px solid #FBD214;
-}
-
-.work-card h3 {
-  color: #fff;
-  font-size: 19px;
-  margin: 8px 0;
-}
-
-.work-card p {
-  color: #aaa;
-  font-size: 14px;
-}
-
-.work-card .view-profile {
-  color: #FBD214;
-  font-weight: 700;
-  font-size: 13px;
-  text-decoration: none;
-  margin-top: 20px;
-}
-
-@media (max-width: 700px) {
-  .work-grid {
-    display: flex;
-    overflow-x: auto;
-    gap: 15px;
-    padding: 10px 7.5% 20px;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    box-sizing: border-box;
-  }
-
-  .work-grid::-webkit-scrollbar {
-    display: none;
-  }
-
-  .work-card {
-    flex: 0 0 85%;
-    scroll-snap-align: center;
-    box-sizing: border-box;
-  }
-}.work-card:hover { border-color:var(--yellow); transform:translateY(-5px); }
-.work-card h3 { font-size:19px; }
-.work-card p { color:var(--yellow); font-size:12px; margin-top:8px; }
-.work-card a { display:block; }
-
-.contact { background:#101010; text-align:center; }
-.contact-box { max-width:650px; margin:auto; }
-.contact-box p { color:#bbb; line-height:2; font-size:14px; margin:20px 0; }
-.contact-links { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; }
-
-footer {
-  background:#050505;
-  border-top:1px solid #222;
-  padding:25px;
-  text-align:center;
-  color:#888;
-  font-size:12px;
-}
-footer span { color:var(--yellow); }
-
-@media(max-width:768px) {
-  nav { gap:12px; }
-  nav a { font-size:10px; }
-  .logo { font-size:21px; }
-  .hero { min-height:90vh; }
-  .hero h3 { font-size:18px; }
-  .hero-content { padding-top:50px; }
-  section { padding:75px 0; }
-  .about-grid { grid-template-columns:1fr; gap:35px; }
-  .about-photo { min-height:300px; }
-  .service-grid { grid-template-columns:1fr; }
-  .work-grid { grid-template-columns:1fr 1fr; }
-  .skill-grid { grid-template-columns:1fr; }
-  .section-title h2 { font-size:32px; }
-}
-@media(max-width:420px) {
-  nav { gap:8px; }
-  nav a { font-size:9px; }
-  .work-grid { grid-template-columns:1fr; }
-}
-  .carousel-dots {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  margin: 20px auto;
-}
-
-.carousel-dots button {
-  width: 10px;
-  height: 10px;
-  min-width: 10px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: #666;
-  cursor: pointer;
-  appearance: none;
-}
-
-.carousel-dots button.active {
-  background: #FBD214;
-  transform: scale(1.3);
-}
-  
-/* SERVICES SECTION */
-.services {
-  background: #080808;
-  padding: 80px 0;
-}
-
-.service-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
-
-.service-card {
-  background: #171717;
-  border: 1px solid #333;
-  border-radius: 15px;
-  padding: 25px;
-  transition: .3s ease;
-}
-
-.service-card:hover {
-  transform: translateY(-6px);
-  border-color: #FBD214;
-  box-shadow: 0 0 20px rgba(251,210,20,.15);
-}
-
-.service-card summary {
-  list-style: none;
-  cursor: pointer;
-  position: relative;
-}
-
-.service-card summary::-webkit-details-marker {
-  display: none;
-}
-
-.service-card .number {
-  color: #FBD214;
-  font-size: 14px;
-  font-weight: 700;
-  margin-bottom: 20px;
-}
-
-.service-card h3 {
-  color: #fff;
-  font-size: 20px;
-  margin-bottom: 12px;
-}
-
-.service-card p {
-  color: #aaa;
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.service-more {
-  display: inline-block;
-  color: #FBD214;
-  font-size: 13px;
-  font-weight: 700;
-  margin-top: 18px;
-}
-
-.service-more::after {
-  content: "+";
-  margin-left: 7px;
-}
-
-.service-card[open] .service-more::after {
-  content: "−";
-}
-
-.service-details {
-  border-top: 1px solid #333;
-  margin-top: 20px;
-  padding-top: 15px;
-}
-
-.service-details ul {
-  padding-left: 18px;
-  color: #ccc;
-  font-size: 14px;
-  line-height: 2;
-}
-
-.service-details li::marker {
-  color: #FBD214;
-}
-
-@media (max-width: 900px) {
-  .service-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 600px) {
-  .service-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-</style>
-</head>
-
-<body>
-
-<header>
-<div class="container nav">
-  <div class="logo">SATHYA<span>.</span></div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#portfolio">Work</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</div>
-</header>
-
-<!-- HOME -->
-<section class="hero" id="home">
-<div class="container">
-<div class="hero-content">
-  <h3>Hello, I'm Sathya</h3>
-  <h1>Creative <span>Video Editor</span></h1>
-  <p>
-    I create engaging videos, creative content and digital experiences.
-    Passionate about video editing, storytelling and digital marketing.
-  </p>
-  <a href="#portfolio" class="btn btn-fill">View My Work ↗</a>
-  <a href="#contact" class="btn">Hire Me</a>
-
-  <div class="social">
-    <a href="https://instagram.com/" target="_blank">Instagram ↗</a>
-    <a href="https://linkedin.com/" target="_blank">LinkedIn ↗</a>
-    <a href="https://youtube.com/" target="_blank">YouTube ↗</a>
-  </div>
-</div>
-</div>
-</section>
-
-<!-- ABOUT -->
-<section class="about" id="about">
-<div class="container about-grid">
-  <div class="about-photo">
-    <div class="about-photo">
-  <img src="Confident%20Portrait%20Beneath%20Dizi%20Sathya.png"
-       alt="Sathya Profile Photo">
-</div>
-    <!-- Later replace this area with your photo -->
-  </div>
-  <div class="about-text">
-    <h3>About <span>Me</span></h3>
-    <p>
-      Hi, I'm Sathya, a creative individual interested in video editing
-      and digital marketing. I enjoy creating engaging content,
-      editing videos and bringing creative ideas to life.
-    </p>
-    <p>
-      I believe in creativity, continuous learning and delivering
-      quality work for every project.
-    </p>
-    <div class="info">
-      <div><strong>Name:</strong> Sathya</div>
-      <div><strong>Location:</strong> Varanasi, India</div>
-      <div><strong>Focus:</strong> Video Editing</div>
-      <div><strong>Availability:</strong> Open to Work</div>
-    </div>
-    <a href="#contact" class="btn btn-fill">Let's Work Together</a>
-  </div>
-</div>
-</section>
-
-
-<!-- SERVICES -->
-<section class="services" id="services">
-  <div class="container">
-
-    <div class="section-title">
-      <h2>My <span>Services</span></h2>
-      <p>Digital solutions to help your brand grow online</p>
-    </div>
-
-    <div class="service-grid">
-
-      <details class="service-card">
-        <summary>
-          <div class="number">01</div>
-          <h3>Video Editing</h3>
-          <p>Professional and engaging video content.</p>
-          <span class="service-more">Explore Service +</span>
-        </summary>
-        <div class="service-details">
-          <ul>
-            <li>Instagram Reels & YouTube Shorts</li>
-            <li>Promotional Videos</li>
-            <li>Captions & Text Animation</li>
-            <li>Transitions & Sound Effects</li>
-          </ul>
-        </div>
-      </details>
-
-      <details class="service-card">
-        <summary>
-          <div class="number">02</div>
-          <h3>Social Media Marketing</h3>
-          <p>Build your brand's online presence.</p>
-          <span class="service-more">Explore Service +</span>
-        </summary>
-        <div class="service-details">
-          <ul>
-            <li>Instagram & Facebook Content</li>
-            <li>Content Planning</li>
-            <li>Profile Optimization</li>
-            <li>Social Media Management Support</li>
-          </ul>
-        </div>
-      </details>
-
-      <details class="service-card">
-        <summary>
-          <div class="number">03</div>
-          <h3>E-commerce</h3>
-          <p>Creative support for online stores.</p>
-          <span class="service-more">Explore Service +</span>
-        </summary>
-        <div class="service-details">
-          <ul>
-            <li>Product Listing Support</li>
-            <li>Product Image & Description</li>
-            <li>Product Promotion Creatives</li>
-            <li>Online Store Content Support</li>
-          </ul>
-        </div>
-      </details>
-
-      <details class="service-card">
-        <summary>
-          <div class="number">04</div>
-          <h3>SEO Optimization</h3>
-          <p>Improve website content and search visibility.</p>
-          <span class="service-more">Explore Service +</span>
-        </summary>
-        <div class="service-details">
-          <ul>
-            <li>Keyword Research</li>
-            <li>On-Page SEO</li>
-            <li>Meta Titles & Descriptions</li>
-            <li>Basic Website Optimization</li>
-          </ul>
-        </div>
-      </details>
-
-      <details class="service-card">
-        <summary>
-          <div class="number">05</div>
-          <h3>Graphic Design</h3>
-          <p>Creative visuals for brands and businesses.</p>
-          <span class="service-more">Explore Service +</span>
-        </summary>
-        <div class="service-details">
-          <ul>
-            <li>Social Media Posts</li>
-            <li>YouTube Thumbnails</li>
-            <li>Promotional Banners</li>
-            <li>Product Advertisement Creatives</li>
-          </ul>
-        </div>
-      </details>
-
-      <details class="service-card">
-        <summary>
-          <div class="number">06</div>
-          <h3>Digital Advertising</h3>
-          <p>Support for online advertising campaigns.</p>
-          <span class="service-more">Explore Service +</span>
-        </summary>
-        <div class="service-details">
-          <ul>
-            <li>Google Ads Basics</li>
-            <li>Meta Ads Basics</li>
-            <li>Ad Creative Preparation</li>
-            <li>Campaign Planning Support</li>
-          </ul>
-        </div>
-      </details>
-
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section class="skills">
-<div class="container">
-<div class="section-title">
-  <h2>My <span>Skills</span></h2>
-  <p>Tools and creative skills I work with</p>
-</div>
-
-<div class="skill-grid">
-  <div>
-    <div class="skill-head"><span>Video Editing</span><span>Learning</span></div>
-    <div class="bar"><span style="width:75%"></span></div>
-  </div>
-  <div>
-    <div class="skill-head"><span>CapCut</span><span>Learning</span></div>
-    <div class="bar"><span style="width:75%"></span></div>
-  </div>
-  <div>
-    <div class="skill-head"><span>Social Media Content</span><span>Learning</span></div>
-    <div class="bar"><span style="width:65%"></span></div>
-  </div>
-  <div>
-    <div class="skill-head"><span>Digital Marketing</span><span>Learning</span></div>
-    <div class="bar"><span style="width:55%"></span></div>
-  </div>
-</div>
-</div>
-</section>
-  
-
-<!-- PORTFOLIO -->
-<section class="portfolio" id="portfolio">
-  <div class="container">
-
-    <div class="section-title">
-      <h2>My <span>Portfolio</span></h2>
-      <p>Explore my creative video editing projects</p>
-    </div>
-
-    <div class="work-grid">
-
-      <!-- FILMIVISTA -->
-      <div class="work-card">
-        <span class="insta-icon">◎</span>
-
-        <div>
-          <img class="work-logo"
-               src="filmivista-logo.webp.jpg"
-               alt="Filmivista Logo">
-
-          <h3>Filmivista</h3>
-          <p>Creative Reels & Video Editing</p>
-        </div>
-
-        <a class="view-profile"
-           href="https://www.instagram.com/filmivista/"
-           target="_blank" rel="noopener noreferrer">
-          VIEW PROFILE ↗
-        </a>
-      </div>
-
-      <!-- KRAYVONIX -->
-      <div class="work-card">
-        <span class="insta-icon">◎</span>
-
-        <div>
-          <img class="work-logo"
-               src="krayvonix-logo.webp.png"
-               alt="Krayvonix Logo">
-
-          <h3>Krayvonix</h3>
-          <p>Creative Video Content</p>
-        </div>
-
-        <a class="view-profile"
-           href="https://www.instagram.com/krayvonix/"
-           target="_blank" rel="noopener noreferrer">
-          VIEW PROFILE ↗
-        </a>
-      </div>
-
-      <!-- ORNAXVERA -->
-      <div class="work-card">
-        <span class="insta-icon">◎</span>
-
-        <div>
-          <img class="work-logo"
-               src="ornaxvera-logo.webp.png"
-               alt="Ornaxvera Logo">
-
-          <h3>Ornaxvera</h3>
-          <p>Social Media Creative Work</p>
-        </div>
-
-        <a class="view-profile"
-           href="https://www.instagram.com/ornaxvera/"
-           target="_blank" rel="noopener noreferrer">
-          VIEW PROFILE ↗
-        </a>
-      </div>
-
-    </div>
-    <div class="carousel-dots">
-      <button class="active" aria-label="Go to Filmivista"></button>
-      <button aria-label="Go to Krayvonix"></button>
-      <button aria-label="Go to Ornaxvera"></button>
-    </div>
-  </div>
-</section>
-
-
-</section>
-
-<!-- CONTACT -->
-<section class="contact" id="contact">
-<div class="container contact-box">
-  <div class="section-title">
-    <h2>Let's <span>Connect</span></h2>
-    <p>Have a project in mind? Let's talk!</p>
-  </div>
-  <p>
-    I'm open to freelance projects, video editing opportunities
-    and creative collaborations.
-  </p>
-  <div class="contact-links">
-    <a class="btn" href="tel:+917860318244">Call Now</a>
-    <a class="btn" href="https://wa.me/+917860318244" target="_blank" rel="noopener">WhatsApp</a>
-    <a class="btn" href="https://instagram.com/dizisathyaofficial/" target="_blank">Instagram</a>
-    <a class="btn" href="https://facebook.com/dizisathyaofficial" target="_blank">Facebook</a>
-    <a class="btn btn-fill" href="mailto:dizisathya@gmail.com">Email Me</a>
-     
-    
-    
-  </div>
-</div>
-</section>
-
-<footer>
-  © 2026 <span>Sathya</span>. All Rights Reserved.
-</footer>
-
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  const grid = document.querySelector(".work-grid");
-  const dotsContainer = document.querySelector(".carousel-dots");
-
-  if (!grid || !dotsContainer || window.innerWidth > 700) return;
-
-  const cards = Array.from(grid.querySelectorAll(".work-card"));
-  const dots = Array.from(dotsContainer.querySelectorAll("button"));
-
-  if (cards.length < 2) return;
-
-  // First card ki copy banakar end mein lagao
-  const firstClone = cards[0].cloneNode(true);
-  grid.appendChild(firstClone);
-
-  const allCards = [...cards, firstClone];
-
-  let currentIndex = 0;
-  let resetTimer;
-
-  function updateDots(index) {
-    dots.forEach((dot, i) => {
-      dot.classList.toggle("active", i === index % cards.length);
-    });
-  }
-
-  function moveTo(index, smooth = true) {
-    const card = allCards[index];
-
-    const position =
-      grid.scrollLeft +
-      card.getBoundingClientRect().left -
-      grid.getBoundingClientRect().left -
-      (grid.clientWidth - card.clientWidth) / 2;
-
-    grid.scrollTo({
-      left: position,
-      behavior: smooth ? "smooth" : "instant"
-    });
-  }
-
-  // Auto slide
-  function autoSlide() {
-    currentIndex++;
-    updateDots(currentIndex);
-    moveTo(currentIndex);
-
-    if (currentIndex === cards.length) {
-      clearTimeout(resetTimer);
-
-      resetTimer = setTimeout(() => {
-        currentIndex = 0;
-        moveTo(0, false);
-        updateDots(0);
-      }, 700);
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dizi Sathya - Digital Marketing, Video Editing and E-commerce Portfolio">
+  <title>Dizi Sathya | Digital Marketing & Creative Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--yellow:#FBD214;--black:#080808;--panel:#141414;--muted:#b8b8b8;--line:#303030;--white:#fff}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:85px}
+    body{font-family:'Poppins',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1140px,90%);margin:auto}
+    section{padding:82px 0}
+    .section-heading{text-align:center;margin-bottom:38px}
+    .section-heading h2{font-size:clamp(30px,4vw,42px);line-height:1.2}
+    .section-heading h2 span{color:var(--yellow)}
+    .section-heading p{color:var(--muted);font-size:14px;margin-top:9px}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:100;background:rgba(8,8,8,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(251,210,20,.35)}
+    .nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;white-space:nowrap}
+    .brand-mark{width:46px;height:46px;object-fit:contain;border-radius:6px;display:block;background:transparent}
+    .brand-name span{color:var(--yellow)}
+    nav{display:flex;align-items:center;gap:27px}
+    nav a{font-size:13px;color:#ddd;transition:.25s}
+    nav a:hover,nav a.active{color:var(--yellow)}
+    .nav-cta{border:1px solid var(--yellow);border-radius:30px;padding:10px 17px;color:var(--yellow);font-size:12px;font-weight:600}
+    .menu-toggle{display:none;background:none;border:1px solid #444;color:#fff;border-radius:8px;padding:7px 10px;font-size:20px}
+
+    /* Hero */
+    .hero{min-height:550px;display:flex;align-items:center;position:relative;overflow:hidden;padding:65px 0 55px;background:radial-gradient(ellipse at 76% 48%,rgba(251,210,20,.13),transparent 30%),linear-gradient(120deg,#080808 45%,#111 100%)}
+    .hero:before{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(251,210,20,.18);border-radius:50%;right:5%;top:9%;box-shadow:0 0 0 45px rgba(251,210,20,.025),0 0 0 90px rgba(251,210,20,.018)}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:35px;position:relative;z-index:1}
+    .eyebrow{color:var(--yellow);font-size:20px;font-weight:500;margin-bottom:8px}
+    .hero h1{font-size:clamp(45px,6.5vw,76px);line-height:1.08;font-weight:800;letter-spacing:-2px}
+    .hero h1 span{color:var(--yellow)}
+    .hero-role{font-size:clamp(14px,1.8vw,18px);margin-top:15px;color:#eee}
+    .hero-role span{color:var(--yellow)}
+    .hero-copy{max-width:520px;color:#c5c5c5;font-size:14px;line-height:1.85;margin:17px 0 24px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--yellow);border-radius:30px;padding:11px 22px;font-size:13px;font-weight:600;color:var(--yellow);transition:.25s}
+    .btn.primary{background:var(--yellow);color:#080808}
+    .btn:hover{background:var(--yellow);color:#080808;transform:translateY(-2px)}
+    .hero-social{display:flex;gap:12px;margin-top:25px;flex-wrap:wrap}
+    .hero-social a{width:35px;height:35px;border:1px solid #777;border-radius:50%;display:grid;place-items:center;font-size:12px;transition:.25s}
+    .hero-social a:hover{border-color:var(--yellow);color:var(--yellow)}
+    .hero-photo-wrap{position:relative;min-height:390px;display:flex;align-items:end;justify-content:center}
+    .hero-shape{position:absolute;width:min(340px,85%);height:300px;background:var(--yellow);border-radius:48% 52% 40% 60%;bottom:12px;filter:drop-shadow(0 0 45px rgba(251,210,20,.18))}
+    .hero-photo{position:relative;z-index:1;width:min(360px,90%);height:390px;object-fit:cover;object-position:center top;border-radius:48% 48% 12px 12px;mix-blend-mode:normal;mask-image:linear-gradient(to bottom,#000 84%,transparent 100%)}
+    .hero-note{position:absolute;right:0;top:55px;color:#fff;font-size:clamp(18px,2.2vw,27px);font-weight:600;line-height:1.35;transform:rotate(7deg);text-align:center}
+    .hero-note span{color:var(--yellow)}
+
+    /* Services */
+    .services{background:#0b0b0b}
+    .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service-card{position:relative;min-height:220px;border:1px solid #383838;border-radius:14px;overflow:hidden;background:#171717;isolation:isolate;transition:.3s}
+    .service-card.featured{grid-column:span 1;min-height:245px}
+    .service-card:before{content:"";position:absolute;inset:0;background-image:var(--card-image);background-size:cover;background-position:center;opacity:.53;z-index:-2;transition:transform .45s,opacity .3s}
+    .service-card:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.56) 65%,rgba(0,0,0,.72));z-index:-1;transition:.3s}
+    .service-card:hover{border-color:var(--yellow);transform:translateY(-5px);box-shadow:0 10px 28px rgba(251,210,20,.1)}
+    .service-card:hover:before{transform:scale(1.06);opacity:.18}
+    .service-content{min-height:inherit;padding:25px;display:flex;flex-direction:column;justify-content:end}
+    .service-number{font-size:12px;color:var(--yellow);font-weight:700;margin-bottom:8px}
+    .service-card h3{font-size:20px;margin-bottom:8px}
+    .service-card p{font-size:12px;line-height:1.7;color:#ddd;max-width:310px}
+    .service-link{color:var(--yellow);font-size:12px;font-weight:700;margin-top:17px;opacity:0;transform:translateY(7px);transition:.25s}
+    .service-card:hover .service-link,.service-card:focus-visible .service-link{opacity:1;transform:none}
+    .service-card:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+    .service-video{--card-image:url('https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1000&q=85')}
+    .service-ecommerce{--card-image:url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=85')}
+    .service-social{--card-image:url('https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=1000&q=85')}
+    .service-seo{--card-image:url('https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?auto=format&fit=crop&w=1000&q=85')}
+    .service-design{--card-image:url('https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=1000&q=85')}
+    .service-ads{--card-image:url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85')}
+
+    /* Portfolio */
+    .portfolio{background:#080808}
+    .portfolio-intro{text-align:center;color:var(--muted);font-size:13px;margin:-20px 0 30px}
+    .portfolio-group{margin-top:34px}
+    .portfolio-group h3{font-size:21px;margin-bottom:16px}
+    .portfolio-group h3 span{color:var(--yellow)}
+    .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .work-card{background:#151515;border:1px solid #333;border-radius:14px;padding:22px;min-height:245px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;transition:.3s}
+    .work-card:hover{transform:translateY(-5px);border-color:var(--yellow);box-shadow:0 0 22px rgba(251,210,20,.12)}
+    .insta-icon{align-self:flex-end;color:var(--yellow);font-size:20px}
+    .work-logo{width:92px;height:92px;object-fit:cover;border-radius:50%;border:2px solid var(--yellow);margin:4px auto 10px}
+    .work-card h4{font-size:17px;margin:5px 0}
+    .work-card p{font-size:12px;color:#aaa}
+    .view-profile{color:var(--yellow);font-size:12px;font-weight:700;margin-top:14px}
+    .ecommerce-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .ecommerce-item{background:#151515;border:1px solid #333;border-radius:12px;padding:20px;text-align:center}
+    .ecommerce-item h4{font-size:16px;margin-bottom:7px}
+    .ecommerce-item p{font-size:12px;color:#aaa;line-height:1.6}
+    .pending-link{display:inline-block;color:var(--yellow);font-size:11px;font-weight:600;margin-top:12px}
+
+    /* About + contact */
+    .about{background:#101010}
+    .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+    .about-photo{min-height:350px;border:1px solid #333;border-radius:16px;overflow:hidden;background:#171717}
+    .about-photo img{width:100%;height:350px;object-fit:cover;object-position:center 25%}
+    .about-text h2{font-size:35px;margin-bottom:16px}
+    .about-text h2 span{color:var(--yellow)}
+    .about-text p{font-size:13px;line-height:1.9;color:#bbb;margin-bottom:13px}
+    .about-points{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+    .about-points span{border:1px solid #444;border-radius:20px;padding:7px 12px;font-size:11px;color:#ddd}
+    .contact{background:#080808;text-align:center}
+    .contact-box{max-width:680px;margin:auto}
+    .contact-box>p{font-size:13px;line-height:1.8;color:#bbb;margin:12px auto 24px}
+    .contact-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+    footer{border-top:1px solid #292929;padding:22px 0;color:#888;font-size:11px}
+    .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    footer span{color:var(--yellow)}
+
+    @media(max-width:850px){
+      nav{gap:15px}.nav-cta{display:none}.hero-grid{grid-template-columns:1fr  .8fr}.hero-note{display:none}
+      .service-grid{grid-template-columns:repeat(2,1fr)}.about-grid{gap:30px}
     }
-  }
+    @media(max-width:650px){
+      section{padding:65px 0}.nav{min-height:64px}.brand{font-size:19px}.brand-mark{width:38px;height:38px}
+      .menu-toggle{display:block}nav{display:none;position:absolute;top:64px;left:0;right:0;background:#101010;padding:18px 5%;border-bottom:1px solid #333;flex-direction:column;align-items:flex-start;gap:16px}
+      nav.open{display:flex}nav a{font-size:14px}
+      .hero{min-height:auto;padding:62px 0 35px}.hero-grid{grid-template-columns:1fr;gap:20px}.hero-content{text-align:center}.hero-copy{margin-left:auto;margin-right:auto}.hero-social{justify-content:center}
+      .hero-photo-wrap{min-height:280px}.hero-photo{height:290px;width:260px}.hero-shape{height:220px;width:260px}
+      .service-grid{grid-template-columns:1fr 1fr;gap:12px}.service-card,.service-card.featured{min-height:190px}.service-content{padding:17px}.service-card h3{font-size:16px}.service-card p{font-size:11px}.service-link{opacity:1;transform:none}
+      .work-grid{grid-template-columns:1fr}.work-card{min-height:220px}.ecommerce-grid{grid-template-columns:1fr}
+      .about-grid{grid-template-columns:1fr}.about-photo{min-height:280px}.about-photo img{height:280px}.about-text h2{font-size:29px}
+      .footer-inner{justify-content:center;text-align:center}
+    }
+    @media(max-width:390px){.service-grid{grid-template-columns:1fr}.service-card,.service-card.featured{min-height:180px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Dizi Sathya home">
+        <img class="brand-mark" src="dizi-sathya-logo.webp" alt="Dizi Sathya logo">
+        <span class="brand-name">Dizi <span>Sathya</span></span>
+      </a>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav id="main-nav">
+        <a class="active" href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Let's Work Together ↗</a>
+    </div>
+  </header>
 
-  const autoPlay = setInterval(autoSlide, 3000);
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">Hello, I'm</div>
+          <h1><span>Sathya</span></h1>
+          <div class="hero-role">Digital Marketer <span>|</span> Content Creator <span>|</span> Video Editor</div>
+          <p class="hero-copy">Turning ideas into impact with creative content, engaging video editing and smart digital marketing strategies.</p>
+          <a class="btn primary" href="#portfolio">Explore My Work ↗</a>
+          <div class="hero-social">
+            <a href="https://www.instagram.com/dizisathyaofficial/" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+            <a href="https://www.youtube.com/@DiziSathya" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+        <div class="hero-photo-wrap">
+          <div class="hero-shape"></div>
+          <img class="hero-photo" src="dizi-sathya-profile.webp" alt="Dizi Sathya profile photo">
+        </div>
+      </div>
+    </section>
 
-  // Dots par click karne se card change hoga
-  dots.forEach((dot, index) => {
-    dot.addEventListener("click", () => {
-      clearTimeout(resetTimer);
-      currentIndex = index;
-      moveTo(currentIndex);
-      updateDots(currentIndex);
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-heading"><h2>My <span>Services</span></h2><p>Creative and digital solutions to help brands grow online</p></div>
+        <div class="service-grid">
+          <a class="service-card service-video" href="#video-work"><div class="service-content"><div class="service-number">01 / FEATURED</div><h3>Video Editing</h3><p>Reels, YouTube Shorts, promotional videos, captions and engaging edits.</p><span class="service-link">VIEW MY WORK ↗</span></div></a>
+          <a class="service-card service-ecommerce" href="#ecommerce-work"><div class="service-content"><div class="service-number">02 / FEATURED</div><h3>E-commerce</h3><p>Seller account projects, product listings and online store support.</p><span class="service-link">VIEW MY PROJECTS ↗</span></div></a>
+          <a class="service-card service-social" href="#social-work"><div class="service-content"><div class="service-number">03</div><h3>Social Media Marketing</h3><p>Content planning, profile optimization and brand presence.</p><span class="service-link">EXPLORE ↗</span></div></a>
+          <a class="service-card service-seo" href="#other-services"><div class="service-content"><div class="service-number">04</div><h3>SEO Optimization</h3><p>Keyword research, on-page SEO and website content optimization.</p><span class="service-link">EXPLORE ↗</span></div></a>
+          <a class="service-card service-design" href="#other-services"><div class="service-content"><div class="service-number">05</div><h3>Graphic Design</h3><p>Social posts, thumbnails, banners and promotional creatives.</p><span class="service-link">EXPLORE ↗</span></div></a>
+          <a class="service-card service-ads" href="#other-services"><div class="service-content"><div class="service-number">06</div><h3>Digital Advertising</h3><p>Ad creatives, campaign planning and digital promotion support.</p><span class="service-link">EXPLORE ↗</span></div></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="portfolio" id="portfolio">
+      <div class="container">
+        <div class="section-heading"><h2>My <span>Portfolio</span></h2><p>A selection of my creative projects and online work</p></div>
+        <div class="portfolio-group" id="video-work">
+          <h3>Video Editing <span>Projects</span></h3>
+          <div class="work-grid">
+            <article class="work-card"><span class="insta-icon">◎</span><div><img class="work-logo" src="filmivista-logo.webp" alt="Filmivista logo"><h4>Filmivista</h4><p>Creative Reels & Video Editing</p></div><a class="view-profile" href="https://www.instagram.com/filmivista/" target="_blank" rel="noopener">VIEW INSTAGRAM ↗</a></article>
+            <article class="work-card"><span class="insta-icon">◎</span><div><img class="work-logo" src="krayvonix-logo.webp" alt="Krayvonix logo"><h4>Krayvonix</h4><p>Creative Video Content</p></div><a class="view-profile" href="https://www.instagram.com/krayvonix/" target="_blank" rel="noopener">VIEW INSTAGRAM ↗</a></article>
+            <article class="work-card"><span class="insta-icon">◎</span><div><img class="work-logo" src="ornaxvera-logo.webp" alt="Ornaxvera logo"><h4>Ornaxvera</h4><p>Social Media Creative Work</p></div><a class="view-profile" href="https://www.instagram.com/ornaxvera/" target="_blank" rel="noopener">VIEW INSTAGRAM ↗</a></article>
+          </div>
+        </div>
+        <div class="portfolio-group" id="ecommerce-work">
+          <h3>E-commerce <span>Projects</span></h3>
+          <div class="ecommerce-grid">
+            <div class="ecommerce-item"><h4>Amazon Seller Project</h4><p>Product and seller account work</p><span class="pending-link">PUBLIC PROJECT LINK TO BE ADDED</span></div>
+            <div class="ecommerce-item"><h4>Flipkart Seller Project</h4><p>Product and seller account work</p><span class="pending-link">PUBLIC PROJECT LINK TO BE ADDED</span></div>
+            <div class="ecommerce-item"><h4>Meesho Seller Project</h4><p>Product and seller account work</p><span class="pending-link">PUBLIC PROJECT LINK TO BE ADDED</span></div>
+          </div>
+        </div>
+        <div class="portfolio-group" id="social-work">
+          <h3>Social Media <span>Work</span></h3>
+          <p style="color:#aaa;font-size:13px;line-height:1.8">Explore the Instagram projects above to see social content, creative direction and brand presentation.</p>
+        </div>
+        <div class="portfolio-group" id="other-services">
+          <h3>Other Digital Marketing <span>Services</span></h3>
+          <p style="color:#aaa;font-size:13px;line-height:1.8">SEO, graphic design and digital advertising samples can be added here as you prepare and share those project links or creatives.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-photo"><img src="dizi-sathya-profile.webp" alt="Dizi Sathya"></div>
+        <div class="about-text">
+          <h2>About <span>Me</span></h2>
+          <p>Hi, I'm Dizi Sathya, a creative professional from Varanasi, India, interested in digital marketing, e-commerce and video editing.</p>
+          <p>I enjoy creating engaging content, working on online brand projects and bringing creative ideas to life. I'm continuously learning and improving my skills with every project.</p>
+          <div class="about-points"><span>Video Editing</span><span>E-commerce</span><span>Digital Marketing</span><span>Content Creation</span></div>
+          <a class="btn primary" href="#contact">Let's Work Together ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-box">
+        <div class="section-heading"><h2>Let's <span>Connect</span></h2><p>Have a project in mind? Let's work together.</p></div>
+        <p>I'm open to freelance projects, video editing work, e-commerce opportunities and digital marketing collaborations.</p>
+        <div class="contact-links">
+          <a class="btn" href="tel:+917860318244">Call Now</a>
+          <a class="btn" href="https://wa.me/917860318244" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn" href="https://www.instagram.com/dizisathyaofficial/" target="_blank" rel="noopener">Instagram</a>
+          <a class="btn" href="https://www.facebook.com/dizisathyaofficial" target="_blank" rel="noopener">Facebook</a>
+          <a class="btn primary" href="mailto:dizisathya@gmail.com">Email Me</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><p>© 2026 <span>Dizi Sathya</span>. All Rights Reserved.</p><p><span>Create</span> · Edit · Market · Grow</p></div></footer>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navigation = document.querySelector('#main-nav');
+    menuButton.addEventListener('click', () => {
+      const isOpen = navigation.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.textContent = isOpen ? '✕' : '☰';
     });
-  });
-
-  // Manual swipe karne par active dot update hoga
-  let scrollTimer;
-
-  grid.addEventListener("scroll", () => {
-    clearTimeout(scrollTimer);
-
-    scrollTimer = setTimeout(() => {
-      let closestIndex = 0;
-      let minDistance = Infinity;
-
-      allCards.forEach((card, index) => {
-        const distance = Math.abs(
-          card.getBoundingClientRect().left +
-          card.offsetWidth / 2 -
-          (grid.getBoundingClientRect().left +
-          grid.clientWidth / 2)
-        );
-
-        if (distance < minDistance) {
-          minDistance = distance;
-          closestIndex = index;
-        }
+    navigation.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navigation.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.textContent = '☰';
       });
-
-      if (closestIndex === cards.length) {
-        currentIndex = 0;
-        updateDots(0);
-      } else {
-        currentIndex = closestIndex;
-        updateDots(currentIndex);
-      }
-    }, 100);
-  });
-
-  updateDots(0);
-});
-</script>
+    });
+  </script>
 </body>
 </html>
