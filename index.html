@@ -334,13 +334,29 @@ if (window.innerWidth <= 768 && serviceGrid && serviceCards.length) {
     updateDots();
 
     let current = 0;
-    setInterval(() => {
-        current = (current + 1) % serviceCards.length;
-        serviceGrid.scrollTo({
-            left: serviceCards[current].offsetLeft - serviceGrid.offsetLeft,
-            behavior: 'smooth'
-        });
-    }, 3000);
+
+setInterval(() => {
+    current++;
+
+    const target = current === serviceCards.length
+        ? firstClone
+        : serviceCards[current];
+
+    serviceGrid.scrollTo({
+        left: target.offsetLeft - serviceGrid.offsetLeft,
+        behavior: 'smooth'
+    });
+
+    if (current === serviceCards.length) {
+        setTimeout(() => {
+            serviceGrid.scrollTo({
+                left: 0,
+                behavior: 'instant'
+            });
+            current = 0;
+        }, 500);
+    }
+}, 3000);
 }
 </script>
 </body>
