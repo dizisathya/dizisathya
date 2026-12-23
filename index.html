@@ -139,6 +139,24 @@
       .hero-photo-wrap { min-height:300px; }
       .hero-photo { width:270px; height:270px; }
       .service-grid, .work-grid, .ecommerce-grid, .about-grid { grid-template-columns:1fr; }
+      .service-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 15px;
+        padding-bottom: 10px;
+        scrollbar-width: none;
+      }
+
+      .service-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .service-card {
+        flex: 0 0 85%;
+        scroll-snap-align: start;
+        min-height: 220px;
+      }
       .service-card { min-height:180px; }
       .about-photo img { height:290px; }
       .footer-inner { justify-content:center; text-align:center; }
