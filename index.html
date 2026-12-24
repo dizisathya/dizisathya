@@ -174,6 +174,9 @@
           padding-bottom: 10px;
           scrollbar-width: none;
       }
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
       
       .service-grid::-webkit-scrollbar,
       .work-grid::-webkit-scrollbar,
@@ -346,99 +349,27 @@
 
   
   <script>
-  const serviceGrid = document.querySelector('.service-grid');
-  const serviceCards = document.querySelectorAll('.service-card');
+  function setupCarousel(gridSelector, cardSelector, dotsClass) {
+      const grid = document.querySelector(gridSelector);
+      if (!grid || window.innerWidth > 650) return;
   
-  if (serviceGrid && serviceCards.length > 1) {
+      const originalCards = Array.from(grid.querySelectorAll(cardSelector));
+      if (originalCards.length < 2) return;
   
-      let current = 0;
-      let autoSlide;
+      const firstClone = originalCards[0].cloneNode(true);
+      grid.appendChild(firstClone);
   
-      const dots = document.createElement('div');
-      dots.className = 'service-dots';
-  
-      serviceCards.forEach((card, index) => {
-          const dot = document.createElement('button');
-          dot.className = 'service-dot';
-  
-          dot.addEventListener('click', () => {
-              current = index;
-              serviceGrid.scrollTo({
-                  left: serviceCards[current].offsetLeft - serviceGrid.offsetLeft,
-                  behavior: 'smooth'
-              });
-              updateDots();
-          });
-  
-          dots.appendChild(dot);
-      });
-  
-      serviceGrid.after(dots);
-  
-      function updateDots() {
-          const position = serviceGrid.scrollLeft;
-          let active = 0;
-  
-          serviceCards.forEach((card, index) => {
-              if (position >= card.offsetLeft - serviceGrid.offsetLeft - 30) {
-                  active = index;
-              }
-          });
-  
-          current = active;
-  
-          dots.querySelectorAll('button').forEach((dot, index) => {
-              dot.classList.toggle('active', index === active);
-          });
-      }
-  
-      function nextSlide() {
-          current = (current + 1) % serviceCards.length;
-  
-          serviceGrid.scrollTo({
-              left: serviceCards[current].offsetLeft - serviceGrid.offsetLeft,
-              behavior: 'smooth'
-          });
-  
-          updateDots();
-      }
-  
-      function startAutoSlide() {
-          clearInterval(autoSlide);
-          autoSlide = setInterval(nextSlide, 3000);
-      }
-  
-      serviceGrid.addEventListener('scroll', updateDots);
-  
-      serviceGrid.addEventListener('touchstart', () => {
-          clearInterval(autoSlide);
-      });
-  
-      serviceGrid.addEventListener('touchend', startAutoSlide);
-  
-      updateDots();
-      startAutoSlide();
-  }
-  </script>
-
-  
-  <script>
-  function setupCarousel(selector, cardSelector, dotsClass) {
-      const grid = document.querySelector(selector);
-      const cards = grid ? grid.querySelectorAll(cardSelector) : [];
-  
-      if (!grid || cards.length < 2) return;
-  
+      const allCards = [...originalCards, firstClone];
       const dots = document.createElement('div');
       dots.className = dotsClass;
   
-      cards.forEach((card, index) => {
+      originalCards.forEach((card, index) => {
           const dot = document.createElement('button');
           dot.className = 'service-dot';
   
           dot.addEventListener('click', () => {
               grid.scrollTo({
-                  left: cards[index].offsetLeft - grid.offsetLeft,
+                  left: allCards[index].offsetLeft - grid.offsetLeft,
                   behavior: 'smooth'
               });
           });
@@ -449,52 +380,105 @@
       grid.after(dots);
   
       let current = 0;
+      let autoSlide;
+      let resetTimer;
   
       function updateDots() {
           const position = grid.scrollLeft;
-          cards.forEach((card, index) => {
-              if (position >= card.offsetLeft - grid.offsetLeft - 30) {
-                  current = index;
+          let nearest = 0;
+          let distance = Infinity;
+  
+          originalCards.forEach((card, index) => {
+              const cardPosition = card.offsetLeft - grid.offsetLeft;
+              const difference = Math.abs(position - cardPosition);
+  
+              if (difference < distance) {
+                  distance = difference;
+                  nearest = index;
               }
           });
+  
+          if (position >= firstClone.offsetLeft - grid.offsetLeft - 20) {
+              nearest = 0;
+          }
+  
+          current = nearest;
   
           dots.querySelectorAll('button').forEach((dot, index) => {
               dot.classList.toggle('active', index === current);
           });
       }
   
-      let autoSlide = setInterval(() => {
-          current = (current + 1) % cards.length;
-          grid.scrollTo({
-              left: cards[current].offsetLeft - grid.offsetLeft,
-              behavior: 'smooth'
-          });
-          updateDots();
-      }, 3000);
+      function resetAtClone() {
+          const clonePosition = firstClone.offsetLeft - grid.offsetLeft;
   
-      grid.addEventListener('scroll', updateDots);
-      grid.addEventListener('touchstart', () => clearInterval(autoSlide));
-      grid.addEventListener('touchend', () => {
-          clearInterval(autoSlide);
-          autoSlide = setInterval(() => {
-              current = (current + 1) % cards.length;
+          if (grid.scrollLeft >= clonePosition - 20) {
+              grid.style.scrollBehavior = 'auto';
+              grid.scrollLeft = 0;
+  
+              requestAnimationFrame(() => {
+                  grid.style.scrollBehavior = '';
+              });
+          }
+  
+          updateDots();
+      }
+  
+      function handleScroll() {
+          updateDots();
+  
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(resetAtClone, 150);
+      }
+  
+      function nextSlide() {
+          if (current === originalCards.length - 1) {
               grid.scrollTo({
-                  left: cards[current].offsetLeft - grid.offsetLeft,
+                  left: firstClone.offsetLeft - grid.offsetLeft,
                   behavior: 'smooth'
               });
-              updateDots();
-          }, 3000);
+          } else {
+              current++;
+              grid.scrollTo({
+                  left: originalCards[current].offsetLeft - grid.offsetLeft,
+                  behavior: 'smooth'
+              });
+          }
+  
+          updateDots();
+      }
+  
+      function startAutoSlide() {
+          clearInterval(autoSlide);
+          autoSlide = setInterval(nextSlide, 3000);
+      }
+  
+      grid.addEventListener('scroll', handleScroll);
+  
+      grid.addEventListener('touchstart', () => {
+          clearInterval(autoSlide);
       });
   
+      grid.addEventListener('touchend', () => {
+          startAutoSlide();
+      });
+  
+      grid.addEventListener('scrollend', resetAtClone);
+  
       updateDots();
+      startAutoSlide();
   }
   
   if (window.innerWidth <= 650) {
+      setupCarousel('.service-grid', '.service-card', 'service-dots');
       setupCarousel('.work-grid', '.work-card', 'work-dots');
       setupCarousel('.ecommerce-grid', '.ecommerce-item', 'ecommerce-dots');
   }
   </script>
 
+
+  
+  
   
 
   
