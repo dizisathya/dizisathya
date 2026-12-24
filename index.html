@@ -299,71 +299,81 @@
       menuButton.textContent = '☰';
     }));
   </script>
+
+  
   <script>
-const serviceGrid = document.querySelector('.service-grid');
-const serviceCards = document.querySelectorAll('.service-card');
-const firstClone = serviceCards[0].cloneNode(true);
-serviceGrid.appendChild(firstClone);
-firstClone.classList.add('service-clone');
+  const serviceGrid = document.querySelector('.service-grid');
+  const serviceCards = document.querySelectorAll('.service-card');
 
-if (window.innerWidth <= 768 && serviceGrid && serviceCards.length) {
-    const dots = document.createElement('div');
-    dots.className = 'service-dots';
+  if (window.innerWidth <= 768 && serviceGrid && serviceCards.length) {
 
-    serviceCards.forEach((card, index) => {
-        const dot = document.createElement('button');
-        dot.className = 'service-dot';
-        dot.addEventListener('click', () => {
-            serviceGrid.scrollTo({
-                left: card.offsetLeft - serviceGrid.offsetLeft,
-                behavior: 'smooth'
-            });
-        });
-        dots.appendChild(dot);
-    });
+      const firstClone = serviceCards[0].cloneNode(true);
+      firstClone.classList.add('service-clone');
+      serviceGrid.appendChild(firstClone);
 
-    serviceGrid.after(dots);
+      const dots = document.createElement('div');
+      dots.className = 'service-dots';
 
-    const updateDots = () => {
-        let active = 0;
-        serviceCards.forEach((card, index) => {
-            if (serviceGrid.scrollLeft >= card.offsetLeft - serviceGrid.offsetLeft - 30) {
-                active = index;
-            }
-        });
-        dots.querySelectorAll('button').forEach((dot, index) => {
-            dot.classList.toggle('active', index === active);
-        });
-    };
+      serviceCards.forEach((card, index) => {
+          const dot = document.createElement('button');
+          dot.className = 'service-dot';
+  
+          dot.addEventListener('click', () => {
+              current = index;
+              serviceGrid.scrollTo({
+                  left: card.offsetLeft - serviceGrid.offsetLeft,
+                  behavior: 'smooth'
+              });
+              updateDots();
+          });
+  
+          dots.appendChild(dot);
+      });
+  
+      serviceGrid.after(dots);
+  
+      let current = 0;
+  
+      function updateDots() {
+          const position = serviceGrid.scrollLeft;
+          let active = 0;
+  
+          serviceCards.forEach((card, index) => {
+              if (position >= card.offsetLeft - serviceGrid.offsetLeft - 30) {
+                  active = index;
+              }
+          });
+  
+          dots.querySelectorAll('button').forEach((dot, index) => {
+              dot.classList.toggle('active', index === active);
+          });
+      }
+  
+      serviceGrid.addEventListener('scroll', updateDots);
+      updateDots();
+  
+      setInterval(() => {
+          current++;
+  
+          const target = current === serviceCards.length
+              ? firstClone
+              : serviceCards[current];
+  
+          serviceGrid.scrollTo({
+              left: target.offsetLeft - serviceGrid.offsetLeft,
+              behavior: 'smooth'
+          });
+  
+          if (current === serviceCards.length) {
+              setTimeout(() => {
+                  serviceGrid.scrollLeft = 0;
+                  current = 0;
+                  updateDots();
+              }, 600);
+          }
+      }, 3000);
+  }
+  </script>
 
-    serviceGrid.addEventListener('scroll', updateDots);
-    updateDots();
-
-    let current = 0;
-
-setInterval(() => {
-    current++;
-
-    const target = current === serviceCards.length
-        ? firstClone
-        : serviceCards[current];
-
-    serviceGrid.scrollTo({
-        left: target.offsetLeft - serviceGrid.offsetLeft,
-        behavior: 'smooth'
-    });
-
-    if (current === serviceCards.length) {
-        setTimeout(() => {
-            serviceGrid.scrollTo({
-                left: 0,
-                behavior: 'instant'
-            });
-            current = 0;
-        }, 500);
-    }
-}, 3000);
-}
-</script>
-</body>
+  </body>
 </html>
