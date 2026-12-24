@@ -402,6 +402,7 @@
 
   
   
+  
   <script>
   function setupCarousel(gridSelector, cardSelector, dotsClass) {
       const grid = document.querySelector(gridSelector);
@@ -409,22 +410,31 @@
       if (!grid || window.innerWidth > 650) return;
   
       const cards = Array.from(grid.querySelectorAll(cardSelector));
+      const total = cards.length;
   
-      if (cards.length < 2) return;
+      if (total < 2) return;
   
-      // First card clone for seamless looping
-      const clone = cards[0].cloneNode(true);
-      clone.classList.add('carousel-clone');
-      grid.appendChild(clone);
+      // First two cards ki copies
+      const cloneFirst = cards[0].cloneNode(true);
+      const cloneSecond = cards[1].cloneNode(true);
   
+      cloneFirst.classList.add('carousel-clone');
+      cloneSecond.classList.add('carousel-clone');
+  
+      grid.appendChild(cloneFirst);
+      grid.appendChild(cloneSecond);
+  
+      // Dots
       const dots = document.createElement('div');
       dots.className = dotsClass;
   
       cards.forEach((card, index) => {
           const dot = document.createElement('button');
           dot.className = 'service-dot';
+          dot.setAttribute('aria-label', 'Go to slide ' + (index + 1));
   
           dot.addEventListener('click', () => {
+              stopAuto();
               goTo(index);
           });
   
@@ -434,117 +444,124 @@
       grid.after(dots);
   
       let current = 0;
-      let autoSlide;
-      let touchPaused = false;
-      let resetTimer;
+      let autoTimer;
+      let settleTimer;
+      let isMoving = false;
+      let touchActive = false;
   
-      function getPosition(card) {
+      function getLeft(card) {
           return grid.scrollLeft +
               card.getBoundingClientRect().left -
               grid.getBoundingClientRect().left;
       }
   
       function updateDots(index) {
-          current = index;
+          current = index % total;
   
           dots.querySelectorAll('button').forEach((dot, i) => {
               dot.classList.toggle('active', i === current);
           });
       }
   
-      function goTo(index) {
-          const target = index === cards.length ? clone : cards[index];
+      function stopAuto() {
+          clearTimeout(autoTimer);
+      }
   
-          if (index < cards.length) {
-              updateDots(index);
-          } else {
-              updateDots(0);
-          }
+      function startAuto() {
+          stopAuto();
+  
+          if (touchActive) return;
+  
+          autoTimer = setTimeout(() => {
+              if (current === total - 1) {
+                  goTo(total);
+              } else {
+                  goTo(current + 1);
+              }
+          }, 3000);
+      }
+  
+      function goTo(index) {
+          stopAuto();
+          clearTimeout(settleTimer);
+          isMoving = true;
+  
+          const target = index === total
+              ? cloneFirst
+              : cards[index];
+  
+          updateDots(index);
   
           grid.scrollTo({
-              left: getPosition(target),
+              left: getLeft(target),
               behavior: 'smooth'
           });
   
-          clearTimeout(resetTimer);
-  
-          if (index === cards.length) {
-              resetTimer = setTimeout(resetLoop, 1200);
-          }
+          settleTimer = setTimeout(finishMove, 900);
       }
   
-      function resetLoop() {
-          const clonePosition = getPosition(clone);
+      function finishMove() {
+          if (touchActive) return;
   
-          if (Math.abs(grid.scrollLeft - clonePosition) < 5) {
+          clearTimeout(settleTimer);
+  
+          const clonePosition = getLeft(cloneFirst);
+  
+          if (Math.abs(grid.scrollLeft - clonePosition) < 12) {
               grid.style.scrollBehavior = 'auto';
-              grid.scrollLeft = 0;
+              grid.scrollLeft = getLeft(cards[0]);
   
               requestAnimationFrame(() => {
                   grid.style.scrollBehavior = '';
               });
   
               updateDots(0);
-          }
-      }
-  
-      function nextSlide() {
-          if (current === cards.length - 1) {
-              goTo(cards.length);
           } else {
-              goTo(current + 1);
+              let nearest = 0;
+              let minDistance = Infinity;
+  
+              const allCards = [...cards, cloneFirst, cloneSecond];
+  
+              allCards.forEach((card, index) => {
+                  const distance = Math.abs(getLeft(card) - grid.scrollLeft);
+  
+                  if (distance < minDistance) {
+                      minDistance = distance;
+                      nearest = index;
+                  }
+              });
+  
+              updateDots(nearest);
           }
+  
+          isMoving = false;
+          startAuto();
       }
   
-      function detectPosition() {
-          let nearest = 0;
-          let minDistance = Infinity;
+      grid.addEventListener('scroll', () => {
+          if (isMoving || touchActive) return;
   
-          cards.forEach((card, index) => {
-              const distance = Math.abs(getPosition(card) - grid.scrollLeft);
-  
-              if (distance < minDistance) {
-                  minDistance = distance;
-                  nearest = index;
-              }
-          });
-  
-          if (Math.abs(getPosition(clone) - grid.scrollLeft) < 5) {
-              resetLoop();
-              return;
-          }
-  
-          updateDots(nearest);
-      }
-  
-      function startAutoSlide() {
-          clearInterval(autoSlide);
-  
-          if (!touchPaused) {
-              autoSlide = setInterval(nextSlide, 3000);
-          }
-      }
-  
-      grid.addEventListener('scroll', detectPosition);
-  
-      grid.addEventListener('scrollend', () => {
-          if (Math.abs(getPosition(clone) - grid.scrollLeft) < 5) {
-              resetLoop();
-          }
+          clearTimeout(settleTimer);
+          settleTimer = setTimeout(finishMove, 180);
       });
   
+      grid.addEventListener('scrollend', finishMove);
+  
       grid.addEventListener('touchstart', () => {
-          touchPaused = true;
-          clearInterval(autoSlide);
+          touchActive = true;
+          stopAuto();
+          clearTimeout(settleTimer);
       });
   
       grid.addEventListener('touchend', () => {
-          touchPaused = false;
-          startAutoSlide();
+          setTimeout(() => {
+              touchActive = false;
+              finishMove();
+          }, 400);
       });
   
       updateDots(0);
-      startAutoSlide();
+      startAuto();
   }
   
   if (window.innerWidth <= 650) {
@@ -553,6 +570,7 @@
       setupCarousel('.ecommerce-grid', '.ecommerce-item', 'ecommerce-dots');
   }
   </script>
+
 
 
   
