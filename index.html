@@ -84,16 +84,38 @@
       background: linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.8)),
         url('https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=900&q=80') center/cover;
     }
-    .service-clone {
-      flex: 0 0 85%;
-      scroll-snap-align: start;
-    }
+    
     .service-number { color:var(--yellow); font-size:12px; font-weight:700; margin-bottom:10px; }
     .service-card h3 { font-size:19px; margin-bottom:8px; }
     .service-card p { color:#ccc; font-size:12px; line-height:1.7; }
 
     /* Portfolio */
     .portfolio-group { margin-top:35px; }
+    /* Carousel Dots */
+    .service-dots,
+    .work-dots,
+    .ecommerce-dots {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        margin-top: 15px;
+    }
+    
+    .service-dot {
+        width: 8px;
+        height: 8px;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        background: #666;
+        cursor: pointer;
+    }
+    
+    .service-dot.active {
+        background: #FBD214;
+        transform: scale(1.3);
+    }
     .portfolio-group h3 { font-size:22px; margin-bottom:17px; }
     .work-grid, .ecommerce-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
     .work-card { min-height:245px; padding:22px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; text-align:center; background:var(--panel); border:1px solid #333; border-radius:14px; }
@@ -142,7 +164,29 @@
       .social-links { justify-content:center; }
       .hero-photo-wrap { min-height:300px; }
       .hero-photo { width:270px; height:270px; }
-      .service-grid, .work-grid, .ecommerce-grid, .about-grid { grid-template-columns:1fr; }
+      .service-grid,
+      .work-grid,
+      .ecommerce-grid {
+          display: flex;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          gap: 15px;
+          padding-bottom: 10px;
+          scrollbar-width: none;
+      }
+      
+      .service-grid::-webkit-scrollbar,
+      .work-grid::-webkit-scrollbar,
+      .ecommerce-grid::-webkit-scrollbar {
+          display: none;
+      }
+      
+      .service-card,
+      .work-card,
+      .ecommerce-item {
+          flex: 0 0 85%;
+          scroll-snap-align: start;
+      }
       .service-grid {
         display: flex;
         overflow-x: auto;
@@ -161,7 +205,7 @@
         scroll-snap-align: start;
         min-height: 220px;
       }
-      .service-card { min-height:180px; }
+      
       .about-photo img { height:290px; }
       .footer-inner { justify-content:center; text-align:center; }
     }
@@ -376,6 +420,81 @@
       startAutoSlide();
   }
   </script>
+
+  
+  <script>
+  function setupCarousel(selector, cardSelector, dotsClass) {
+      const grid = document.querySelector(selector);
+      const cards = grid ? grid.querySelectorAll(cardSelector) : [];
+  
+      if (!grid || cards.length < 2) return;
+  
+      const dots = document.createElement('div');
+      dots.className = dotsClass;
+  
+      cards.forEach((card, index) => {
+          const dot = document.createElement('button');
+          dot.className = 'service-dot';
+  
+          dot.addEventListener('click', () => {
+              grid.scrollTo({
+                  left: cards[index].offsetLeft - grid.offsetLeft,
+                  behavior: 'smooth'
+              });
+          });
+  
+          dots.appendChild(dot);
+      });
+  
+      grid.after(dots);
+  
+      let current = 0;
+  
+      function updateDots() {
+          const position = grid.scrollLeft;
+          cards.forEach((card, index) => {
+              if (position >= card.offsetLeft - grid.offsetLeft - 30) {
+                  current = index;
+              }
+          });
+  
+          dots.querySelectorAll('button').forEach((dot, index) => {
+              dot.classList.toggle('active', index === current);
+          });
+      }
+  
+      let autoSlide = setInterval(() => {
+          current = (current + 1) % cards.length;
+          grid.scrollTo({
+              left: cards[current].offsetLeft - grid.offsetLeft,
+              behavior: 'smooth'
+          });
+          updateDots();
+      }, 3000);
+  
+      grid.addEventListener('scroll', updateDots);
+      grid.addEventListener('touchstart', () => clearInterval(autoSlide));
+      grid.addEventListener('touchend', () => {
+          clearInterval(autoSlide);
+          autoSlide = setInterval(() => {
+              current = (current + 1) % cards.length;
+              grid.scrollTo({
+                  left: cards[current].offsetLeft - grid.offsetLeft,
+                  behavior: 'smooth'
+              });
+              updateDots();
+          }, 3000);
+      });
+  
+      updateDots();
+  }
+  
+  if (window.innerWidth <= 650) {
+      setupCarousel('.work-grid', '.work-card', 'work-dots');
+      setupCarousel('.ecommerce-grid', '.ecommerce-item', 'ecommerce-dots');
+  }
+  </script>
+
   
 
   
