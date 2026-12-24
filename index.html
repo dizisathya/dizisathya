@@ -304,16 +304,15 @@
   <script>
   const serviceGrid = document.querySelector('.service-grid');
   const serviceCards = document.querySelectorAll('.service-card');
-
-  if (window.innerWidth <= 768 && serviceGrid && serviceCards.length) {
-
-      const firstClone = serviceCards[0].cloneNode(true);
-      firstClone.classList.add('service-clone');
-      serviceGrid.appendChild(firstClone);
-
+  
+  if (serviceGrid && serviceCards.length > 1) {
+  
+      let current = 0;
+      let autoSlide;
+  
       const dots = document.createElement('div');
       dots.className = 'service-dots';
-
+  
       serviceCards.forEach((card, index) => {
           const dot = document.createElement('button');
           dot.className = 'service-dot';
@@ -321,7 +320,7 @@
           dot.addEventListener('click', () => {
               current = index;
               serviceGrid.scrollTo({
-                  left: card.offsetLeft - serviceGrid.offsetLeft,
+                  left: serviceCards[current].offsetLeft - serviceGrid.offsetLeft,
                   behavior: 'smooth'
               });
               updateDots();
@@ -331,8 +330,6 @@
       });
   
       serviceGrid.after(dots);
-  
-      let current = 0;
   
       function updateDots() {
           const position = serviceGrid.scrollLeft;
@@ -344,36 +341,44 @@
               }
           });
   
+          current = active;
+  
           dots.querySelectorAll('button').forEach((dot, index) => {
               dot.classList.toggle('active', index === active);
           });
       }
   
-      serviceGrid.addEventListener('scroll', updateDots);
-      updateDots();
-  
-      setInterval(() => {
-          current++;
-  
-          const target = current === serviceCards.length
-              ? firstClone
-              : serviceCards[current];
+      function nextSlide() {
+          current = (current + 1) % serviceCards.length;
   
           serviceGrid.scrollTo({
-              left: target.offsetLeft - serviceGrid.offsetLeft,
+              left: serviceCards[current].offsetLeft - serviceGrid.offsetLeft,
               behavior: 'smooth'
           });
   
-          if (current === serviceCards.length) {
-              setTimeout(() => {
-                  serviceGrid.scrollLeft = 0;
-                  current = 0;
-                  updateDots();
-              }, 600);
-          }
-      }, 3000);
+          updateDots();
+      }
+  
+      function startAutoSlide() {
+          clearInterval(autoSlide);
+          autoSlide = setInterval(nextSlide, 3000);
+      }
+  
+      serviceGrid.addEventListener('scroll', updateDots);
+  
+      serviceGrid.addEventListener('touchstart', () => {
+          clearInterval(autoSlide);
+      });
+  
+      serviceGrid.addEventListener('touchend', startAutoSlide);
+  
+      updateDots();
+      startAutoSlide();
   }
   </script>
+  
 
+  
+  
   </body>
 </html>
