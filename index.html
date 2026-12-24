@@ -264,6 +264,80 @@
             text-align:center;
         }
     }
+    
+        /* ORNAXVERA E-COMMERCE CARD */
+        
+        .ornaxvera-card {
+            position: relative;
+            min-height: 280px;
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            border: 1px solid #383838;
+            border-radius: 14px;
+            background-image:
+                linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0.12)),
+                url("https://images.unsplash.com/photo-1619572535451-dd464ab2f953?auto=format&fit=crop&w=1200&q=85");
+            background-size: cover;
+            background-position: center;
+            transition: .35s ease;
+        }
+        
+        .ornaxvera-card:hover {
+            border-color: #FBD214;
+            transform: translateY(-5px);
+            background-position: center;
+        }
+        
+        .ornaxvera-content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            padding: 25px;
+            color: #fff;
+        }
+        
+        .ornaxvera-tag {
+            color: #FBD214;
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+        
+        .ornaxvera-content h4 {
+            font-size: 27px;
+            margin: 10px 0 5px;
+            color: #fff;
+        }
+        
+        .ornaxvera-content p {
+            color: #ddd;
+            margin-bottom: 12px;
+        }
+        
+        .ornaxvera-platforms {
+            color: #FBD214;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+        
+        .ornaxvera-content a {
+            display: inline-block;
+            padding: 10px 18px;
+            background: #FBD214;
+            color: #111;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .25s;
+        }
+        
+        .ornaxvera-content a:hover {
+            background: #fff;
+        }
+
 
     
   </style>
@@ -346,10 +420,23 @@
         <div class="portfolio-group" id="ecommerce-work">
           <h3>E-commerce <span class="yellow">Projects</span></h3>
           <div class="ecommerce-grid">
-            <div class="ecommerce-item"><h4>Amazon Seller Project</h4><p>Product and seller account work</p><div class="pending-link">PUBLIC PROJECT LINK TO BE ADDED</div></div>
-            <div class="ecommerce-item"><h4>Flipkart Seller Project</h4><p>Product and seller account work</p><div class="pending-link">PUBLIC PROJECT LINK TO BE ADDED</div></div>
-            <div class="ecommerce-item"><h4>Meesho Seller Project</h4><p>Product and seller account work</p><div class="pending-link">PUBLIC PROJECT LINK TO BE ADDED</div></div>
+            <div class="ecommerce-item ornaxvera-card">
+              <div class="ornaxvera-content">
+                <span class="ornaxvera-tag">E-COMMERCE PROJECT</span>
+                <h4>ORNAXVERA</h4>
+                <p>Artificial Jewellery Brand</p>
+                <div class="ornaxvera-platforms">
+                  Amazon • Flipkart • Meesho
+                </div>
+                <a href="https://www.amazon.in/l/27943762031?me=A28UR1O1VOBTBJ&tag=ShopReferral_829267a0-0504-457b-bbef-8677b346dff1&ref=sf_seller_app_share_new_ls_srb" target="_blank" rel="noopener">
+                  VIEW STORE ↗
+                </a>
+              </div>
+            </div>
           </div>
+
+
+          
         </div>
         <div class="portfolio-group" id="social-work"><h3>Social Media <span class="yellow">Work</span></h3><p class="portfolio-note">Explore the Instagram projects above to see social content, creative direction and brand presentation.</p></div>
         <div class="portfolio-group" id="other-services"><h3>Other Digital Marketing <span class="yellow">Services</span></h3><p class="portfolio-note">SEO, graphic design and digital advertising samples can be added here as you prepare and share those project links or creatives.</p></div>
