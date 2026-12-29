@@ -1,1 +1,4 @@
-``User-agent:
+User-agent: *
+Allow: /
+
+Sitemap: https://dizisathya.github.io/dizisathya/sitemap.xml
