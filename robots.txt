@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dizisathya.github.io/dizisathya/sitemap.xml
+Sitemap: https://dizisathya.in/sitemap.xml
